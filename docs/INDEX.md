@@ -2,6 +2,8 @@
 
 推荐先读 [团队上手指南](team-quickstart.md)，再查 [模型迁移](model-selection.md)、[最佳实践](../best-practices.md) 和 [官方更新来源](resources/official-resources.md)。
 
+**运维岗位** · [Windows 桌面端从入门到 B300 验收](operations/README.md)，按基础、中级、高级练习日报、项目、差旅、巡检、变更和测试报告。另附三款运维 Skills、AnySearch 和 Skill Creator 选修课。
+
 ## 按难度分类
 
 ### 新手入门

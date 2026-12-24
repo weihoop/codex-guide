@@ -16,6 +16,8 @@
 
 **第一次使用？** 先看 [团队上手指南](docs/team-quickstart.md)，从只读探索到修复、验收和交接。日常查询用 [命令速查](docs/quick-reference.md)。
 
+**运维岗位** · [Windows 桌面端从入门到 B300 验收](docs/operations/README.md)，按基础、中级、高级练习日报、项目、差旅、巡检、变更和测试报告。
+
 ## 2026 年 12 月更新
 
 | 变化 | 对团队的影响 |

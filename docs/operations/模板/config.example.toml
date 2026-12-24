@@ -1,0 +1,5 @@
+# 可选的用户级起点。合并到现有文件顶层前先备份，不要直接覆盖。
+# 初次练习只读。需要保存草稿时在桌面端核对当前工作区的写入权限。
+sandbox_mode = "read-only"
+approval_policy = "on-request"
+approvals_reviewer = "user"
