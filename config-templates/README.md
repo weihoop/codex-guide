@@ -21,7 +21,7 @@ codex-config/
 | --- | --- |
 | `install.sh` | 交互式安装脚本，自动备份；默认保留 config，只更新 rules |
 | `config.simple.toml` | 推荐默认配置，`workspace-write` + `on-request` |
-| `config.full.toml` | 进阶配置，含 profiles、MCP、provider 占位示例 |
+| `config.full.toml` | 进阶配置，含独立 profile、MCP、provider 的注释示例 |
 | `rules/default.rules` | Codex execpolicy 保守默认规则 |
 | `rules/relaxed.rules` | 可选宽松规则，放行安装、联网、推送、容器和远程命令 |
 | `AGENTS.global.md` | 全局指令参考模板，可初始化为 `~/.codex/AGENTS.md` |
@@ -29,6 +29,8 @@ codex-config/
 | `requirements.example.toml` | 团队约束示例，不是 Codex 原生配置 |
 
 ## 快速安装
+
+当前源码模板不固定模型，默认由用户接收审批请求。CLI 0.179.0 和 0.180.0 用 `$CODEX_HOME/<名称>.config.toml` 单独保存 profile，详见 [配置总览](../docs/configuration/configuration.md)。已发布的旧包可能包含旧模型和内嵌 profiles，请先核对版本。
 
 安装最新 Release：
 
@@ -74,7 +76,7 @@ bash install.sh
 ### 内容
 
 - `config.simple.toml`：精简配置。
-- `config.full.toml`：完整配置，含 profiles、MCP、provider 占位示例。
+- `config.full.toml`：完整配置，含独立 profile、MCP、provider 的注释示例。
 - `rules/default.rules`：保守默认权限规则。
 - `rules/relaxed.rules`：宽松权限规则。
 - `AGENTS.global.md`：全局指令模板。
@@ -109,7 +111,7 @@ bash install.sh
 | `prompt` | `rm`、`git push`、`npm install`、`curl`、`docker`、`kubectl` |
 | `forbidden` | `dd`、`mkfs`、`rm -rf /`、`terraform destroy` |
 
-`prompt` 表示执行前询问；如果你想自动放行安装、联网、推送、容器和远程命令，可以改用 `rules/relaxed.rules`。宽松规则会把 `terraform destroy`、`kubectl delete`、`docker system prune` 和关机/重启类命令降为询问，但仍阻止 `dd`、`mkfs`、`rm -rf /` 等不可逆机器级破坏操作。
+`prompt` 表示请求审批，实际审核方取决于配置和组织策略。如果你想自动放行安装、联网、推送、容器和远程命令，可以改用 `rules/relaxed.rules`。宽松规则会把 `terraform destroy`、`kubectl delete`、`docker system prune` 和关机/重启类命令降为询问，但仍阻止 `dd`、`mkfs`、`rm -rf /` 等不可逆机器级破坏操作。
 
 验证：
 

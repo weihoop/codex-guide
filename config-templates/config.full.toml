@@ -1,32 +1,23 @@
-# Full example for ~/.codex/config.toml.
-# Do not commit your real provider, tokens, project paths, or private endpoints.
-
-model = "gpt-5.4"
-model_reasoning_effort = "medium"
+# 个人配置示例。仅在确认当前客户端和账号支持后固定模型。
+# model = "gpt-6.3-astra"
+# model_reasoning_effort = "medium"
 sandbox_mode = "workspace-write"
 approval_policy = "on-request"
+approvals_reviewer = "user"
 
-[profiles.safe-review]
-sandbox_mode = "read-only"
-approval_policy = "on-request"
+# 如需只读配置，将下面三项单独写入 ~/.codex/safe-review.config.toml。
+# 使用 codex -p safe-review 启动，不要在本文件重复定义。
+# sandbox_mode = "read-only"
+# approval_policy = "on-request"
+# approvals_reviewer = "user"
 
-[profiles.dev]
-sandbox_mode = "workspace-write"
-approval_policy = "on-request"
+# 可选服务示例。先核对来源、地址、权限和依赖版本，再自行启用。
+# [model_providers.example]
+# name = "example"
+# base_url = "https://api.example.com/openai"
+# wire_api = "responses"
+# requires_openai_auth = true
 
-[profiles.ci]
-# Only use in an externally isolated runner with no production secrets.
-sandbox_mode = "workspace-write"
-approval_policy = "never"
-
-# Example only. Prefer environment variables for secrets.
-[model_providers.example]
-name = "example"
-base_url = "https://api.example.com/openai"
-wire_api = "responses"
-requires_openai_auth = true
-
-# Example MCP. Replace with your own command and least-privilege args.
-[mcp_servers.docs]
-command = "npx"
-args = ["-y", "@modelcontextprotocol/server-filesystem", "./docs"]
+# [mcp_servers.docs]
+# command = "npx"
+# args = ["@modelcontextprotocol/server-filesystem@<已审核的版本>", "./docs"]

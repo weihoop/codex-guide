@@ -20,7 +20,7 @@ codex --version
 codex login
 ```
 
-如果你使用 ChatGPT 账号登录，按浏览器提示完成授权；如果团队使用 API key 或自定义模型网关，应在 `~/.codex/config.toml` 中统一配置，避免把凭据写入项目仓库。
+如果你使用 ChatGPT 账号登录，按浏览器提示完成授权；使用 API 密钥或自定义网关时，按团队要求使用凭据管理工具，不把密钥写入配置模板或代码。
 
 ## 第一次启动
 
@@ -42,7 +42,7 @@ Codex 会读取当前目录和上级目录中的代理指令文件，并结合�
 | --- | --- | --- |
 | `AGENTS.md` | 项目级代理指令、命令、代码规范、测试要求 | 通常提交 |
 | `~/.codex/config.toml` | 用户级模型、权限、profiles、MCP、provider 配置 | 不提交 |
-| `~/.codex/skills/` | 用户安装的可复用 Skills | 看团队约定 |
+| `~/.agents/skills/` | 个人安装的可复用 Skills | 不提交，团队共享用 `.agents/skills/` |
 | `.gitignore` | 防止本地状态和密钥进入仓库 | 提交 |
 
 ## 常用命令
@@ -58,13 +58,15 @@ codex --cd /path/to/project
 codex --add-dir /path/to/another-dir
 
 # 非交互执行
-codex exec "修复 README 中的错别字"
+codex exec --sandbox workspace-write "修复 README 中的错别字"
 
 # 代码审查
-codex review
+codex review --uncommitted
 
-# 应用最近一次 agent 产生的 diff
-codex apply
+# 检查本地改动
+git status --short
+git diff
+git diff --cached
 
 # 恢复或分叉历史会话
 codex resume
@@ -72,7 +74,7 @@ codex fork
 
 # MCP 管理
 codex mcp list
-codex mcp add <name> -- <command>
+codex mcp add --help
 
 # 插件市场管理
 codex plugin marketplace --help
@@ -83,7 +85,7 @@ codex plugin marketplace --help
 Codex CLI 的 shell 执行通常受两层约束影响：
 
 1. sandbox：文件系统和网络等系统能力的边界。
-2. approval：什么时候需要用户批准。
+2. approval 决定何时发起审批，审核方由配置和策略决定。
 
 常见 sandbox：
 
@@ -95,7 +97,8 @@ Codex CLI 的 shell 执行通常受两层约束影响：
 
 - `on-request`：agent 判断需要时请求批准，交互使用推荐。
 - `never`：永不询问，适合 CI，但需要更强的外部隔离。
-- `untrusted`：只有可信命令自动执行，其他命令询问。
+
+需要人工审核时，核对 `approvals_reviewer = "user"`。详见 [权限与沙箱](docs/configuration/permissions-and-sandbox.md)。
 
 示例：
 
@@ -121,7 +124,7 @@ codex exec --sandbox read-only "审查最近一次提交"
 ### 代码审查
 
 ```bash
-codex review
+codex review --uncommitted
 ```
 
 或者在交互中说明审查范围：
@@ -133,10 +136,10 @@ codex review
 ### 非交互自动化
 
 ```bash
-codex exec --sandbox workspace-write --ask-for-approval never "更新文档目录索引，不修改正文"
+codex exec --sandbox workspace-write "更新文档目录索引，不修改正文"
 ```
 
-在 CI 中使用 `never` 前，要保证容器、凭据和工作目录已隔离。
+CI 需隔离凭据和工作目录，详见 [非交互执行](https://developers.openai.com/codex/noninteractive)。
 
 ## 常见问题
 

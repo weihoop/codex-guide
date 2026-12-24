@@ -16,7 +16,7 @@
 目标：审查 PR 的行为风险。
 
 ```bash
-codex review
+codex review --base main
 ```
 
 补充 prompt：
@@ -28,5 +28,5 @@ codex review
 ## 案例 3：CI 生成 PR 摘要
 
 ```bash
-codex exec --sandbox read-only --ask-for-approval never "根据 git diff 输出 PR 摘要和测试建议"
+codex exec --sandbox read-only "比较 main...HEAD 的差异，输出 PR 摘要和测试建议"
 ```

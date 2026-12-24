@@ -1,73 +1,46 @@
 # 权限与沙箱
 
-## Sandbox
+## 分开核对三个设置
 
-| 模式 | 用途 |
-| --- | --- |
-| `read-only` | 只读探索和审查 |
-| `workspace-write` | 日常开发，允许写工作区 |
-| `danger-full-access` | 外部隔离环境中的特殊任务 |
+| 设置 | 影响 | 团队起点 |
+| --- | --- | --- |
+| `sandbox_mode` | 命令的文件、网络等访问边界 | 探索用 `read-only`，开发用 `workspace-write` |
+| `approval_policy` | 是否发起审批 | 交互用 `on-request`。`never` 不询问，受限操作可能失败 |
+| `approvals_reviewer` | 谁审核符合条件的请求 | `user` 为人工审核，`auto_review` 为自动审核 |
 
-## Approval
+CLI 0.179.0 和 0.180.0 的 `--ask-for-approval` 只列出 `on-request` 和 `never`。旧的 `untrusted` 审批策略已退役，项目的信任设置单独管理。
 
-| 策略 | 用途 |
-| --- | --- |
-| `on-request` | 交互使用推荐 |
-| `untrusted` | 陌生仓库或高风险代码 |
-| `never` | CI/批处理，需要外部隔离 |
-| `on-failure` | 旧策略，优先考虑其他选项 |
+## 0.180.0 的变化
 
-## 推荐组合
-
-```bash
-# 安全审查
-codex --sandbox read-only --ask-for-approval on-request
-
-# 日常开发
-codex --sandbox workspace-write --ask-for-approval on-request
-
-# CI
-codex exec --ask-for-approval never
-```
-
-## 自动模式
-
-如果希望 Codex 尽量自动执行命令，不反复请求人工确认，推荐先保留工作区沙箱：
-
-```bash
-codex --sandbox workspace-write --ask-for-approval never
-```
-
-这个组合允许 Codex 写当前工作区，但不会绕过文件系统沙箱。适合本地日常开发中相对可控的自动化。
-
-非交互执行可使用：
-
-```bash
-codex exec --sandbox workspace-write --ask-for-approval never "根据当前改动更新文档"
-```
-
-也可以在 `~/.codex/config.toml` 中保存一个 profile：
+部分使用 OpenAI 服务、启用自动审核能力且策略兼容的 `workspace-write` 会话，未指定审核方时会默认自动审核。已有显式选择和组织限制仍然生效。需要自己接收审批请求时，在个人 `config.toml` 顶层核对以下设置。
 
 ```toml
-[profiles.auto]
 sandbox_mode = "workspace-write"
-approval_policy = "never"
+approval_policy = "on-request"
+approvals_reviewer = "user"
 ```
 
-然后用：
+沙箱内已获允许的命令可以直接运行。需要逐次人工批准的发布、推送或生产写入，应另设权限和审批流程。MCP 服务可能在沙箱外执行命令，请独立检查服务端权限。
+
+## 常用命令
 
 ```bash
-codex --profile auto
+# 首次了解项目
+codex --sandbox read-only --ask-for-approval on-request
+
+# 允许工作区写入
+codex --sandbox workspace-write --ask-for-approval on-request
+
+# 隔离的 CI 任务
+codex exec --sandbox read-only "列出当前分支相对 main 的风险"
 ```
 
-`--dangerously-bypass-approvals-and-sandbox` 会同时跳过确认和沙箱，风险很高。只有在 Docker、临时 VM、一次性工作区等外部已隔离环境中才考虑使用。
+`--ask-for-approval` 是顶层选项。非交互任务用 `exec --sandbox` 明确读写范围。需要本地自动执行时，`codex --sandbox workspace-write --ask-for-approval never` 仍保留沙箱，但可改工作区文件。不要把 `danger-full-access` 或跳过审批与沙箱的参数写入团队默认配置。
 
-## 高风险命令
+## 高风险操作
 
-遇到以下行为应要求人工确认：
+删除或覆盖数据、重写 Git 历史、安装未知依赖、访问生产系统以及发布部署前，先列目标、影响、验证和回滚方案。授权范围不明确时停在只读检查。
 
-- 删除文件或目录。
-- 重写 Git 历史。
-- 推送、发布、部署。
-- 访问生产数据库或云资源。
-- 安装依赖或执行远程脚本。
+## 官方依据
+
+[权限与审批](https://developers.openai.com/codex/agent-approvals-security) · [配置参考](https://developers.openai.com/codex/config-reference) · [CLI 版本记录](https://learn.chatgpt.com/docs/changelog#month-2026-12) · [默认审核方变更条件](https://github.com/openai/codex/pull/68884)

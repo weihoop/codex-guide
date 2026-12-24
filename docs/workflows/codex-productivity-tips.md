@@ -34,7 +34,7 @@
 4. 总结改动、验证结果和剩余风险。
 ```
 
-如果当前 Codex 环境支持 `/goal`，可以把这类目标放进 goal；否则直接写在 prompt 中也有效。
+在支持持续模式的环境中，`/goal` 和 `/persistent` 都能开启持续模式。任务开始前写清验收条件和授权范围，留意额外用量。其他环境可直接写入提示词。
 
 ## 3. 复杂需求先 plan
 
@@ -91,7 +91,7 @@
 
 对于文档项目，也可以用链接检查、敏感词检查、构建检查替代单元测试。
 
-## 7. 项目里必须有 AGENTS.md
+## 7. 用 AGENTS.md 保存长期约定
 
 `AGENTS.md` 放项目长期规则，不放一次性任务。
 
@@ -123,12 +123,12 @@ repo/
 
 新项目建议从安全模式开始：
 
-- `sandbox = "workspace-write"`
-- `approval = "on-request"`
-- 高风险命令需要确认
+- `sandbox_mode = "workspace-write"`
+- `approval_policy = "on-request"`
+- `approvals_reviewer = "user"`，由人接收审批请求
 - 依赖安装、联网、部署、删除操作保留审批
 
-熟悉项目后，再用 execpolicy 放行低风险命令，例如 `rg`、`git status`、`npm run test`。
+熟悉项目后再审查 execpolicy 前缀，测试命令可能执行项目脚本。
 
 ## 10. 团队衡量“省流程”，不是只看代码行数
 
@@ -154,6 +154,8 @@ Codex 的价值不只是生成代码。更应该看：
 | 团队协作 | 项目 AGENTS.md + workflow 文档 + review 检查清单 |
 
 ## 参考资源
+
+- [官方最佳实践](https://developers.openai.com/codex/learn/best-practices) · [长任务指南](https://learn.chatgpt.com/codex/long-running-work)
 
 - OpenAI Codex：https://developers.openai.com/codex/
 - Codex use cases：https://developers.openai.com/codex/explore/

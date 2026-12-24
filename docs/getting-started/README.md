@@ -3,8 +3,8 @@
 ## 三步上手
 
 1. [安装与登录](installation.md)。
-2. 创建项目级 `AGENTS.md`。
-3. 配置保守的 `~/.codex/config.toml`。
+2. 启动只读会话，确认项目入口和测试命令。
+3. 按需补充项目级 `AGENTS.md` 和个人配置。
 
 ## 第一个任务
 
@@ -20,10 +20,10 @@ codex --sandbox read-only
 
 ## 第二个任务
 
-复制模板：
+先检查目标项目是否已有 `AGENTS.md`。已有文件按需合并。仅在目标项目根目录且尚无该文件时，从本指南复制模板，替换示例目录。
 
 ```bash
-cp config-templates/AGENTS.template.md AGENTS.md
+test -e AGENTS.md || cp /path/to/codex-guide/config-templates/AGENTS.template.md AGENTS.md
 ```
 
 改写项目名称、命令和规则后，再启动：

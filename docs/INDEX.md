@@ -1,5 +1,7 @@
 # Codex 完整文档索引
 
+推荐先读 [团队上手指南](team-quickstart.md)，再查 [模型迁移](model-selection.md)、[最佳实践](../best-practices.md) 和 [官方更新来源](resources/official-resources.md)。
+
 ## 按难度分类
 
 ### 新手入门
@@ -52,7 +54,7 @@
 | 从其他 coding agent 迁移 | [迁移对照](codex-vs-claude-code.md) |
 | 查官方资料 | [官方资源](resources/official-resources.md) |
 
-## 完整文件列表
+## 案例与补充文档
 
 - [迁移对照](codex-vs-claude-code.md)
 - [快速参考卡](quick-reference.md)

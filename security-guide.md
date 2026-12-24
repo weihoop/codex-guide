@@ -40,7 +40,7 @@ state_*.sqlite*
 
 - `read-only`：只允许读取，适合不信任仓库、初次探索、代码审查。
 - `workspace-write`：允许在工作区写入，适合日常开发。
-- `danger-full-access`：绕过文件系统限制，只能在外部容器、临时 VM 或明确授权时使用。
+- `danger-full-access`：绕过文件系统限制，仅在已有严格外部隔离的环境中考虑。
 
 安全建议：
 
@@ -61,11 +61,11 @@ codex --dangerously-bypass-approvals-and-sandbox
 
 Codex rules 使用 `allow`、`prompt`、`forbidden` 三类决策。推荐默认：
 
-- 常见只读命令和本地测试设为 `allow`，减少反复确认。
+- 先审查命令前缀能匹配的全部参数。测试脚本可能运行任意代码，避免在陌生项目中直接放行。
 - `rm`、`git push`、依赖安装、`curl`、`docker`、`kubectl`、`terraform` 设为 `prompt`。
 - `dd`、`mkfs`、`rm -rf /`、`terraform destroy`、`kubectl delete` 设为 `forbidden`。
 
-验证命令：
+在 codex-guide 源码仓库中验证规则匹配（无需在资料包里运行）。
 
 ```bash
 python3 scripts/check_execpolicy.py
@@ -73,10 +73,9 @@ python3 scripts/check_execpolicy.py
 
 ## Approval policy
 
-- `on-request`：交互使用推荐，重要操作前让 agent 请求批准。
-- `untrusted`：对陌生仓库更保守。
-- `never`：CI/批处理可用，但必须依赖外部隔离。
-- `on-failure`：旧行为，优先选择 `on-request` 或 `never`。
+- `on-request` 允许发起审批。沙箱内允许的操作可直接执行。
+- `never` 跳过询问，受限操作可能失败。CI 需要外部隔离和最小权限。
+- CLI 0.180.0 部分可写会话默认自动审核。需要人工接收审批请求时，显式设置 `approvals_reviewer = "user"` 并核对组织策略。参阅 [官方权限指南](https://developers.openai.com/codex/agent-approvals-security) 和 [变更条件](https://github.com/openai/codex/pull/68884)。
 
 ## Prompt injection 防护
 
@@ -118,7 +117,7 @@ Codex 可能执行 git 命令。默认要求：
 ## 安全验收清单
 
 - [ ] 当前 sandbox 与任务风险匹配。
-- [ ] approval policy 不会绕过人工确认。
+- [ ] 核对审批审核方，生产写入有独立人工授权。
 - [ ] `AGENTS.md` 没有密钥和私有路径。
 - [ ] MCP 使用最小权限。
 - [ ] 仓库没有 `auth.json`、history、sqlite 日志。

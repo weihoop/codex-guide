@@ -76,7 +76,7 @@ repo/
 │       └── YYYYMMDD-task.md
 ├── scripts/
 │   └── verify.sh
-└── skills/
+└── .agents/skills/
     └── <team-skill>/
         └── SKILL.md
 ```

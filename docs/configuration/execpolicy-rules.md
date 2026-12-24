@@ -7,7 +7,7 @@ Codex CLI 除了 `sandbox_mode` 和 `approval_policy`，还可以用 execpolicy 
 | decision | 含义 | 适合命令 |
 | --- | --- | --- |
 | `allow` | 允许执行，不再反复确认 | 只读查询、本地测试、lint、build |
-| `prompt` | 执行前询问用户，不是自动放行 | 删除、移动、安装依赖、推送、远程访问 |
+| `prompt` | 发起审批，审核方取决于配置与策略 | 删除、移动、安装依赖、推送、远程访问 |
 | `forbidden` | 直接阻止 | 系统级破坏、磁盘格式化、不可逆删除 |
 
 > 注意：本机 `codex execpolicy check` 验证到有效值是 `allow`、`prompt`、`forbidden`，不是其他工具常见的 `deny`。
@@ -28,7 +28,7 @@ prefix_rule(pattern=["dd"], decision="forbidden")
 - `prompt` 可恢复但有副作用的操作：`rm`、`git push`、`npm install`、`curl`、`docker`。
 - `forbidden` 明显危险或系统级破坏操作：`dd`、`mkfs`、`rm -rf /`、`terraform destroy`。
 
-这样可以减少“总让我 yes 确认”的打扰，同时保留关键风险点的人类确认。
+先核对 [审核方设置](permissions-and-sandbox.md)。脚本和宽泛的命令前缀可能允许意外写入，在不熟悉的仓库里要先审查实际执行内容。
 
 如果你明确希望减少确认，可以把对应命令改成 `allow`，或直接使用本仓库提供的宽松规则：
 

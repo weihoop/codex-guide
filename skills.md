@@ -20,8 +20,10 @@ Skills 是给 Codex 的可复用任务说明，通常由 `SKILL.md` 描述触发
 
 ## 目录结构
 
+项目共享使用 `.agents/skills/<名称>/SKILL.md`。个人目录示例如下，参阅 [官方 Skills 指南](https://developers.openai.com/codex/skills)。
+
 ```text
-~/.codex/skills/my-skill/
+~/.agents/skills/my-skill/
 └── SKILL.md
 ```
 
@@ -40,12 +42,12 @@ my-skill/
 ```markdown
 ---
 name: code-reviewer
-description: Use when the user asks for code review.
+description: 用户要求审查代码改动时使用。
 ---
 
-# Code Reviewer
+# 代码审查
 
-Review for bugs, security risks, regressions, and missing tests. Findings first, ordered by severity, with file and line references.
+检查缺陷、安全风险、行为回归和测试缺口。按严重程度排序，给出文件和行号。
 ```
 
 ## Skills vs MCP vs Plugins

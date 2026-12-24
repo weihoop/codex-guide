@@ -17,7 +17,7 @@
 | 用户配置 | `.claude/settings*.json` | `~/.codex/config.toml` |
 | 权限表达 | allow/deny/ask 等工具权限 | sandbox + approval policy |
 | 扩展入口 | Commands、Hooks、MCP、Skills | CLI、MCP、Plugins、Skills、App/IDE/Web |
-| 非交互 | Claude Code CLI 语义 | `codex exec`、`codex review`、`codex apply` |
+| 非交互 | Claude Code CLI 语义 | `codex exec`、`codex review` |
 | 文档风险 | Anthropic 语义 | OpenAI/Codex 语义 |
 
 简单替换产品名会造成错误示例，尤其是权限、安全和配置部分。

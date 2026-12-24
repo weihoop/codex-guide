@@ -5,7 +5,7 @@ Skill 的核心价值是让 Codex 在特定任务中自动采用稳定方法，�
 ## 第一个 Skill
 
 ```text
-~/.codex/skills/code-reviewer/SKILL.md
+~/.agents/skills/code-reviewer/SKILL.md
 ```
 
 写入：
@@ -13,10 +13,10 @@ Skill 的核心价值是让 Codex 在特定任务中自动采用稳定方法，�
 ```markdown
 ---
 name: code-reviewer
-description: Use when reviewing code changes.
+description: 用户要求审查代码改动时使用。
 ---
 
-# Code Reviewer
+# 代码审查
 
-Find bugs, security risks, regressions, and missing tests. Output findings first with file and line references.
+检查缺陷、安全风险、回归和测试缺口。先列问题，标明文件和行号。
 ```

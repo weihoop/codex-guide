@@ -34,12 +34,22 @@ AGENTS.md
 - [全局 AGENTS 模板](../../config-templates/AGENTS.global.md)
 - [项目 AGENTS 模板](../../config-templates/AGENTS.template.md)
 
-## 命令行覆盖
+## 独立配置文件
 
-```bash
-codex -c model='"gpt-5.4"'
-codex -c shell_environment_policy.inherit=all
-codex -p dev
+个人默认设置放在 `~/.codex/config.toml`。可信项目可以在 `.codex/config.toml` 中设置项目级选项，先确认外部工具、权限和团队提交规则。组织管理要求可能限制可选值。
+
+在 CLI 0.179.0 和 0.180.0 中，`-p dev` 在基础配置上叠加 `$CODEX_HOME/dev.config.toml`。迁移旧的 `[profiles.dev]` 时，把该节的键值单独写入此文件，去掉节名。例如在默认目录创建 `~/.codex/dev.config.toml`，内容如下。
+
+```toml
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+approvals_reviewer = "user"
 ```
 
-命令行覆盖适合临时实验，不建议把复杂配置长期写在启动命令里。
+```bash
+codex -p dev
+# 只在本次会话指定模型，需账号支持
+codex -m gpt-6.3-astra
+```
+
+这两个版本将 `-c` 标记为弃用，优先使用专门参数或配置文件。参阅 [官方最佳实践](https://developers.openai.com/codex/learn/best-practices) 和 [配置参考](https://developers.openai.com/codex/config-reference)。

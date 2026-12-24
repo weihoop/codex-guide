@@ -12,19 +12,15 @@
 
 ## 配置 profiles
 
-`~/.codex/config.toml` 可以为不同场景定义 profiles。推荐至少准备三个：
+CLI 0.179.0 和 0.180.0 的 `-p 名称` 会在基础配置上加载 `$CODEX_HOME/名称.config.toml`。例如将以下内容单独保存在 `~/.codex/safe-review.config.toml`。
 
-- `safe-review`：只读审查。
-- `dev`：工作区写入，交互批准。
-- `ci`：非交互、强隔离、永不询问。
-
-示例见 [完整配置模板](config-templates/config.full.toml)。启动时指定：
-
-```bash
-codex -p safe-review
-codex -p dev
-codex exec -p ci "运行文档链接检查"
+```toml
+sandbox_mode = "read-only"
+approval_policy = "on-request"
+approvals_reviewer = "user"
 ```
+
+运行 `codex -p safe-review` 启动。更多说明见 [配置总览](docs/configuration/configuration.md)。
 
 ## MCP 集成
 
@@ -80,7 +76,7 @@ Skills 是轻量级工作流说明，适合把“怎么做一类任务”固化�
 ```bash
 codex exec "根据 git diff 生成变更摘要"
 codex exec --sandbox read-only "审查当前分支安全风险"
-codex exec --ask-for-approval never "同步 docs/INDEX.md"
+codex exec --sandbox workspace-write "同步 docs/INDEX.md"
 ```
 
 自动化原则：
@@ -137,7 +133,7 @@ codex debug prompt-input
 ### 跨仓库文档同步
 
 ```bash
-codex --cd ./codex-guide --add-dir ../claude-code-guide
+codex --cd ./codex-guide --add-dir ./shared-docs
 ```
 
-只把 `../claude-code-guide` 作为只读参考时，在 prompt 中明确“不要修改参考仓库”。
+`--add-dir` 会授予额外写权限。只需参考资料时，优先提供脱敏摘录或单独开只读会话。

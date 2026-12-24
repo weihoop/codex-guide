@@ -42,7 +42,7 @@
 
 当前配置重点：
 
-- 默认模型：`gpt-5.5`
+- 当时的默认模型为 `gpt-5.5`，当前选择见 [模型迁移指南](../model-selection.md)。
 - 推理强度：`medium`
 - 默认 provider：自定义 provider `crs`
 - 包含多个 `[projects."..."]` 项目记录，里面有本机绝对路径。
@@ -88,7 +88,7 @@
 `find -L ~/.codex/skills -name SKILL.md` 识别到 78 个 Skills。主要来源：
 
 - `~/.codex/skills/.system/`：Codex 系统技能。
-- `~/.claude/skills/...`：通过 symlink 复用的本机技能。
+- 通过符号链接复用的其他本机技能。
 - `~/.agents/skills/...`：通过 symlink 复用的 agent 技能。
 - `~/.codex/skills/baidu-search`：本地 Codex skill。
 

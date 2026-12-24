@@ -147,7 +147,7 @@ select_config_version() {
   echo "     - 适合没有自定义 provider 的新用户"
   echo ""
   echo "  3) full - 覆盖 config.toml"
-  echo "     - 包含 safe-review/dev/ci profiles"
+  echo "     - 包含独立 safe-review 配置文件的写法示例"
   echo "     - 包含 MCP 和 model provider 占位示例"
   echo ""
   echo "  4) 取消安装"
